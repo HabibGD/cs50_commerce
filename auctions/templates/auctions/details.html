@@ -1,0 +1,127 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="d-flex mt-3 justify-content-around">
+        <div class="w-50">
+            <img src="{{ post.image.url }}" class="img-thumbnail" alt="{{ post.title }}">
+        </div>
+        <div class="w-100 ml-5">
+            <div>
+                {% if not post.is_active %}
+        <div class="alert alert-warning mt-3">
+            <strong>This auction is closed.</strong>
+        </div>
+
+        {% if is_winner %}
+        <div class="alert alert-success mt-3">
+        🏆 Congratulations {{ user.username }}! You won this auction!
+        </div>
+        {% else %}
+            {% if winner %}
+            <p>The winner is <strong>{{ winner.username }}</strong>.</p>
+            {% else %}
+            <p>No bids were placed on this item.</p>
+            {% endif %}
+        {% endif %}
+        {% endif %}
+            </div>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+            <div class="alert alert-danger alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+              {{ message }}
+            </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+            <h3>{{ post.title }}</h3>
+             <p class="card-text"> {{ post.description }} </p>
+            <br>
+            <p>
+                starting bid: <strong class="btn btn-outline-warning">$ {{ post.price }} </strong>
+            </p>
+                <div>
+                    {% if current_bid is not None %}
+                        <div>
+                            Current bid: <strong class="btn btn-outline-success">$ {{ current_bid }} </strong>
+                        </div>
+                        {% endif %}
+                        <div>
+                        {% if last_bid %}
+                        <small>Bidder: <strong>{{ last_bid.user.username }}</strong></small> 
+                    {% endif %} 
+                    </div>      
+                </div>
+                 <div>
+                    <small>Created by <strong>{{ post.owner }}-</strong></small>
+                    <small>Category : <strong>{{ post.category }}</strong></small>
+                 </div>
+            <br><br>
+            <div class="d-flex">
+                {% if user.is_authenticated and post.is_active and user != post.owner %}
+                    <div class="mt-3">
+                        <form method="post">
+                            {% csrf_token %}
+                           {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary">Bid</button>
+                        </form>
+                    </div>
+                    <div class="mt-5 ml-3">
+                        <form action="{% url 'toggle_watchlist' post.id %}" method="post">
+                            {% csrf_token %}
+                            {% if in_watchlist %}
+                                <div>
+                                    <button type="submit" class="btn btn-danger">Delete to watchlist</button>
+                                </div>
+                            {% else %}
+                            <div>
+                                <button type="submit" class="btn btn-primary">Add Watchlist</button>
+                            </div>
+                            {% endif %}
+                        </form>
+                    </div>
+                    {% endif %}
+                    {% if user.is_authenticated and user == post.owner and post.is_active%}
+                        <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="close_auction" class="btn btn-danger">Close Auction</button>
+                        </form>                        
+                    {% endif %}
+                    {% if not user.is_authenticated %}
+                    <div>
+                        <a href="{% url 'login' %}">Login to bid</a>
+                    </div>
+                    {% endif %}
+            </div>
+            {% if user.is_authenticated and post.is_active %}
+            <div class="mb-4 mt-3">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ cmt_form.as_p }}
+                    <input class="btn btn-primary" type="submit" name="comment" value="add comment" id="">
+                </form>
+            </div>
+            {% endif %}
+            <hr>
+            <div class="mt-5">
+            <h4>All Comments</h4>
+            <div>
+                
+
+                    {% for comment in comments %}
+                        <div>
+                           <p>
+                            {{ comment.content }} <br>
+                            <span> posted by- <strong>{{ comment.user.username }}</strong> </span>
+                           </p> 
+                        </div>  
+                        
+                    {% endfor %}
+            </div>
+            </div>
+        </div>
+        
+    </div>
+   
+    
+{% endblock %}

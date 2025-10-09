@@ -1,0 +1,13 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="container">
+        {% for categorie in categories %}
+            <div>
+                <h5>
+                    <a class="btn btn-outline-secondary" href="{% url 'categories' categorie.id %}"> {{ categorie.name }} </a>
+                </h5>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

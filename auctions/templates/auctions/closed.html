@@ -1,0 +1,23 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="d-flex justify-content-center">
+        {% for closed in closeds %}
+           <div class="card m-2" style="width: 18rem;">
+                <img src="{{ closed.image.url }}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <a href="{% url 'details' closed.id %}">
+                    <h5 class="card-title"> {{ closed.title }} <span class="btn btn-outline-danger">CLOSED</span> </h5>
+                    </a>
+                    <p class="card-text">{{ closed.description }}</p>
+                    <hr>
+                    <div>
+                        <small>Created by:<strong>{{ closed.owner }}</strong> </small>
+                    </div>
+                     
+                </div>
+            </div>
+
+        {% endfor %}
+    </div>
+{% endblock %}

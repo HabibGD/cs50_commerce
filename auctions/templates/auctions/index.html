@@ -1,0 +1,29 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    <div class="d-flex justify-content-center">
+        {% for post in posts %}
+            <div class="card m-2" style="width: 18rem;">
+                <a href="{% url 'details' post.id %}">
+                <img src="{{ post.image.url }}" class="card-img-top" alt="...">
+                </a>
+                <div class="card-body">
+                    <a href="{% url 'details' post.id %}">
+                    <h4 class="card-title"> {{ post.title }} </h4>
+                    </a>
+                    <p class="card-text"> {{ post.description }} </p>
+                    <hr>
+                    <h5>
+                        Starting Bid: <strong class="btn btn-outline-warning">$ {{ post.price }} </strong>
+                    </h5>
+                    <div>
+                        <small>Created by <strong>{{ post.owner }}-</strong></small>
+                        <small>Category : <strong>{{ post.category }}</strong></small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
